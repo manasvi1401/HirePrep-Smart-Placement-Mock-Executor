@@ -1,0 +1,93 @@
+/* Global Page Fade-In */
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(15px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+.stApp {
+    animation: fadeIn 0.8s ease-out;
+    background-color: #0f172a; 
+}
+
+/* Animated Gradient Titles */
+.main-title {
+    background: linear-gradient(45deg, #818CF8, #C084FC, #38BDF8, #818CF8);
+    background-size: 300% auto;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-pan 4s linear infinite;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 0px;
+    padding-bottom: 10px;
+}
+@keyframes gradient-pan {
+    0% { background-position: 0% center; }
+    100% { background-position: 300% center; }
+}
+
+/* Glassmorphism & Hover Dynamics */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border-radius: 16px !important;
+    background: rgba(30, 41, 59, 0.4) !important; 
+    backdrop-filter: blur(12px); 
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 15px rgba(129, 140, 248, 0.2);
+    border: 1px solid rgba(129, 140, 248, 0.5) !important;
+}
+
+/* Dynamic Interactive Buttons */
+.stButton > button {
+    transition: all 0.3s ease !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    border: 1px solid rgba(255,255,255,0.1) !important;
+}
+.stButton > button:hover {
+    transform: scale(1.03); 
+    box-shadow: 0 0 20px rgba(129, 140, 248, 0.4) !important;
+    border-color: #818CF8 !important;
+    color: white !important;
+}
+
+/* Custom Animated Feature Cards (For Home Page) */
+.feature-card {
+    background: linear-gradient(145deg, rgba(30,41,59,0.8), rgba(15,23,42,0.9));
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 25px 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+.feature-card:hover {
+    transform: translateY(-8px);
+    border-color: #C084FC;
+    box-shadow: 0 10px 25px rgba(192, 132, 252, 0.2);
+}
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+.feature-card:hover .feature-icon {
+    transform: scale(1.2) rotate(5deg);
+}
+.feature-title {
+    color: #F8FAFC;
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+.feature-text {
+    color: #94A3B8;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
